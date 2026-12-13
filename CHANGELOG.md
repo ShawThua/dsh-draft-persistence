@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 — 2026-12-13
+
+Documentation only; `index.js` and `client.js` are unchanged.
+
+- README (English and Chinese): a new section, *The setup this comes from*, states
+  the case the plugin exists for before the feature list — one Host serving a PC
+  and a phone, where `localStorage` is scoped to a single window of a single
+  origin and therefore cannot hold a draft that has to follow the user.
+
 ## 0.1.3 — 2026-11-19
 
 Packaging and documentation only; `index.js` and `client.js` are unchanged.
