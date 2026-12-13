@@ -7,6 +7,21 @@ Keep unsent composer drafts per Session on the **DSH Host**, so they survive a p
 
 English | [中文](README.zh-CN.md)
 
+One Host, several windows: a browser on the PC, the same Session on a phone, a
+watchdog that restarts the Host at 3 a.m. `localStorage` belongs to one of those
+windows. The draft should not.
+
+## The setup this comes from
+
+The Host runs once, headless, and both the PC and the phone open the same
+Sessions on it. That is the point of a single Host — and it is exactly the
+situation `localStorage` cannot describe: a phone is a different origin, a
+restart of the Host is a different origin, a second browser is a different
+origin. The draft kept "in the page" is really kept in one window of one origin.
+
+So the Host keeps it instead. Same file, every window, no account, no sync
+service.
+
 ## Why this exists
 
 DSH already keeps a composer draft — but only in browser `localStorage`, under `dsh.conversation.<sessionId>`. `localStorage` is **origin-scoped**:
