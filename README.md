@@ -11,6 +11,18 @@ One Host, several windows: a browser on the PC, the same Session on a phone, a
 watchdog that restarts the Host at 3 a.m. `localStorage` belongs to one of those
 windows. The draft should not.
 
+## The single-Host web setup
+
+This plugin is one of three written for the same setup — one always-on DSH web
+Host (`dsh web --profile web`) used from a PC browser and a phone. They are
+independent packages; install any subset.
+
+- [dsh-web-updater](https://github.com/ShawThua/dsh-web-updater) — check, download, verify, and install DSH nightly updates from the web GUI, then restart the Host (Windows).
+- **[dsh-draft-persistence](https://github.com/ShawThua/dsh-draft-persistence)** (this one) — keep unsent composer drafts per Session on the Host so they survive a reload, a Session switch, or a Host restart.
+- [dsh-reconnect-guard](https://github.com/ShawThua/dsh-reconnect-guard) — after a Host restart, send a tab whose launch token is dead (401) through a configured portal to get a fresh one.
+
+How the three fit together around a Host restart: [the setup overview](https://github.com/ShawThua/dsh-web-updater/blob/main/docs/SETUP.md) · [中文](https://github.com/ShawThua/dsh-web-updater/blob/main/docs/SETUP.zh-CN.md)
+
 ## The setup this comes from
 
 The Host runs once, headless, and both the PC and the phone open the same
@@ -179,5 +191,4 @@ Remove the bundle with the plugin manager. The stored drafts file is left in pla
 ## License
 
 MIT
-
 

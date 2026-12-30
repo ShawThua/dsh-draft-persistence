@@ -10,6 +10,16 @@
 一个宿主、好几个窗口：PC 上的浏览器、手机上的同一个会话、凌晨三点把宿主重启一次的看门狗。
 `localStorage` 只属于其中一个窗口。草稿不该这样。
 
+## 单宿主网页端方案
+
+本插件和另外两个插件都是为同一套用法写的——一台机器只跑一个常开的 DSH 网页端宿主（`dsh web --profile web`），PC 浏览器和手机共用同一批会话。三个包相互独立，可以只装其中一部分。
+
+- [dsh-web-updater](https://github.com/ShawThua/dsh-web-updater) — 在网页端界面里检查、下载、校验并安装 DSH nightly 更新，装完后重启宿主（Windows）。
+- **[dsh-draft-persistence](https://github.com/ShawThua/dsh-draft-persistence)**（本插件）— 把未发送的输入框草稿按会话存到宿主，刷新、切会话、重启宿主后都能恢复。
+- [dsh-reconnect-guard](https://github.com/ShawThua/dsh-reconnect-guard) — 宿主重启后页面因旧 token 回 401 变黑时，把标签页送到已配置的 portal 换一份新 token。
+
+三个插件在一次宿主重启前后怎么配合：[方案总览](https://github.com/ShawThua/dsh-web-updater/blob/main/docs/SETUP.zh-CN.md) · [English](https://github.com/ShawThua/dsh-web-updater/blob/main/docs/SETUP.md)
+
 ## 这套用法的来由
 
 宿主只跑一份，无头，PC 和手机打开的是它上面同一批会话——这正是「单宿主」的意义，
@@ -165,5 +175,4 @@ scripts/e2e.mjs   真机端到端验证脚本
 ## 许可证
 
 MIT
-
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.5 — 2026-12-30
+
+Documentation only; `index.js` and `client.js` are unchanged.
+
+- README (English and Chinese): a new "single-Host web setup" section near the
+  top lists all three plugins of the suite (dsh-web-updater,
+  dsh-draft-persistence, dsh-reconnect-guard) and links the suite overview in
+  dsh-web-updater's docs.
+
 ## 0.1.4 — 2026-12-13
 
 Documentation only; `index.js` and `client.js` are unchanged.
